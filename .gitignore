@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Credentials / environment (NEVER commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*/
+
+# Auth state, browser storage, cookies
+.auth/
+**/storageState*.json
+**/auth-state*.json
+**/*cookies*.json
+
+# Reports & evidence (may contain screenshots of business data)
+reports/
+evidence/
+test-results/
+playwright-report/
+blob-report/
+*.zip
+*.trace
+
+# Local data extracts from DB / legacy (may contain personal or business data)
+data/extracts/
+
+# OS / editor
+.DS_Store
+*.log
+.vscode/
+.idea/

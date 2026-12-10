@@ -1,0 +1,37 @@
+{
+  "name": "phbidv2-qa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PHBID V2 read-only QA automation framework (rehearsal, migration validation, reconciliation)",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test:list": "playwright test --list",
+    "test:unit": "playwright test --project=unit",
+    "test:connectivity": "playwright test --project=connectivity",
+    "test:discovery": "playwright test --project=discovery",
+    "test:rehearsal": "playwright test --project=rehearsal",
+    "extract:v2": "EXTRACT_V2=1 playwright test --project=migration tests/migration/v2-extract.spec.ts",
+    "extract:legacy": "EXTRACT_LEGACY=1 playwright test --project=legacy tests/legacy/legacy-extract.spec.ts",
+    "compare:extracts": "tsx scripts/compare-extracts.ts",
+    "compare:snapshots": "tsx scripts/compare-snapshots.ts",
+    "vendor:mapping": "tsx scripts/vendor-mapping.ts",
+    "test:legacy": "playwright test --project=legacy",
+    "test:migration": "playwright test --project=migration",
+    "test:readonly-all": "playwright test --project=unit --project=connectivity --project=discovery --project=rehearsal --project=legacy --project=migration",
+    "catalog:export": "tsx scripts/export-catalog.ts",
+    "report:show": "playwright show-report reports/playwright-html"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "@types/node": "26.6.6",
+    "@types/pg": "8.23.1",
+    "exceljs": "4.4.0",
+    "pg": "8.23.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,374 @@
+{
+  "nextId": 53,
+  "entries": {
+    "notif-links-legacy-paths": {
+      "id": "QC-001",
+      "steps": "1. Login transporter. 2. Buka lonceng notifikasi. 3. Buka tautan (refUrl) dari notifikasi yang ada, satu per pola path.",
+      "severity": "Sedang",
+      "severityStatus": "USULAN",
+      "severityReason": "4 dari 6 pola tautan berakhir di 'Halaman Tidak Tersedia'; pengguna masih bisa membuka halaman lewat menu, tidak ada data rusak."
+    },
+    "rh16-pdf-behaviour": {
+      "id": "QC-002",
+      "steps": "1. Login transporter. 2. Keuangan > Monitoring Invoice. 3. Menu Aksi pada invoice hasil migrasi > 'Lihat Invoice', lalu 'Download Invoice'.",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "File PDF memang belum dimigrasi (dokumen §4); masalahnya pesan yang tampil umum ('Gagal membuka invoice') dengan API 404, bukan 'File PDF belum tersedia'. Bukan error server (5xx)."
+    },
+    "settings-whatsapp-cs-null-save": {
+      "id": "QC-003",
+      "steps": "(Tidak dijalankan: butuh mengubah data) Pengaturan sistem > kosongkan WhatsApp CS > Simpan.",
+      "account": "admin platform (tidak dijalankan)",
+      "actual": "Tidak diuji (read-only). Dokumen sendiri menyatakan saat ini bisa gagal bila null.",
+      "evidenceNote": "Panduan §3.6 no. 29",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "Pengaturan admin, satu kolom; sudah diketahui tim (dokumen)."
+    },
+    "migration-diff-lelang": {
+      "id": "QC-004",
+      "steps": "Bandingkan angka Lelang legacy (1.843 + 1.115 = 2.958) dengan PHBIDV2 (2.909) pada panduan §2.",
+      "account": "- (angka dokumen)",
+      "evidenceNote": "Panduan §2; rekonsiliasi per data: data/extracts/perbedaan-migrasi.xlsx",
+      "severity": "Sedang",
+      "severityStatus": "USULAN",
+      "severityReason": "49 lelang tidak dimigrasi dan alasannya belum dirinci per baris."
+    },
+    "migration-diff-order": {
+      "id": "QC-005",
+      "steps": "Bandingkan angka Order legacy (2.601 + 1.477 = 4.078) dengan PHBIDV2 (4.077) pada panduan §2.",
+      "account": "- (angka dokumen)",
+      "evidenceNote": "Panduan §2; rekonsiliasi per data: data/extracts/perbedaan-migrasi.xlsx",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "1 order, alasan terbukti: Darat ID 987 (20230626-00206, Proses Order, 2023) tidak punya pemilik/shipper di legacy (bidowner, nama, email kosong) dan tidak ada di V2 sejak snapshot 19 Nov. Tinggal disetujui BA/PO.",
+      "notes": "2026-11-25: dugaan ID 987 = \"1 order dilewati: tidak punya organisasi shipper\" TERBUKTI dari ekstrak legacy 17 dan 25 Nov (bidowner kosong) dan ekstrak V2 19/23/25 Nov (tidak ada). Menunggu persetujuan."
+    },
+    "migration-diff-penawaran": {
+      "id": "QC-006",
+      "steps": "Bandingkan angka Penawaran legacy (2.137 + 1.764 = 3.901) dengan PHBIDV2 (3.336) pada panduan §2.",
+      "account": "- (angka dokumen)",
+      "evidenceNote": "Panduan §2",
+      "severity": "Sedang",
+      "severityStatus": "USULAN",
+      "severityReason": "565 penawaran tidak dimigrasi; alasan disebut per kelompok, belum dirinci per baris."
+    },
+    "record-diff-lelang-darat": {
+      "id": "QC-007",
+      "steps": "1. Ambil daftar lelang dari UI legacy Darat (admin) dan dari V2 lewat GET (admin). 2. Cocokkan per lelang dengan kunci legacy. 3. Hitung cocok / isi beda / hanya di satu sisi.",
+      "account": "admin platform V2; admin legacy Darat",
+      "evidenceNote": "data/extracts/perbedaan-migrasi.xlsx, data/extracts/diff-summary.json",
+      "severity": "Sedang",
+      "severityStatus": "USULAN",
+      "severityReason": "Selisih besar, tetapi sebagian bisa karena data legacy bertambah setelah export 2 Nov 2026 atau cara pencocokan. Naik ke Tinggi bila terbukti data hilang/salah."
+    },
+    "record-diff-lelang-laut": {
+      "id": "QC-008",
+      "steps": "1. Ambil daftar lelang dari UI legacy Laut (admin) dan dari V2 lewat GET (admin). 2. Cocokkan per lelang dengan kunci legacy. 3. Hitung cocok / isi beda / hanya di satu sisi.",
+      "account": "admin platform V2; admin legacy Laut",
+      "evidenceNote": "data/extracts/perbedaan-migrasi.xlsx, data/extracts/diff-summary.json",
+      "severity": "Sedang",
+      "severityStatus": "USULAN",
+      "severityReason": "Selisih isi dan data hanya di V2; perlu cek manual. Naik ke Tinggi bila terbukti data salah."
+    },
+    "record-diff-order-darat": {
+      "id": "QC-009",
+      "steps": "1. Ambil daftar order dari UI legacy Darat (admin) dan dari V2 lewat GET (admin). 2. Cocokkan per order dengan kunci legacy. 3. Hitung cocok / isi beda / hanya di satu sisi.",
+      "account": "admin platform V2; admin legacy Darat",
+      "evidenceNote": "data/extracts/perbedaan-migrasi.xlsx, data/extracts/diff-summary.json",
+      "severity": "Sedang",
+      "severityStatus": "USULAN",
+      "severityReason": "1.045 order beda isi; bisa karena perubahan status setelah export atau format kolom. Naik ke Tinggi bila terbukti data salah."
+    },
+    "record-diff-order-laut": {
+      "id": "QC-010",
+      "steps": "1. Ambil daftar order dari UI legacy Laut (admin) dan dari V2 lewat GET (admin). 2. Cocokkan per order dengan kunci legacy. 3. Hitung cocok / isi beda / hanya di satu sisi.",
+      "account": "admin platform V2; admin legacy Laut",
+      "evidenceNote": "data/extracts/perbedaan-migrasi.xlsx, data/extracts/diff-summary.json",
+      "severity": "Sedang",
+      "severityStatus": "USULAN",
+      "severityReason": "866 order beda isi; jumlah order sama. Naik ke Tinggi bila terbukti data salah."
+    },
+    "rh13-connecting-single-leg": {
+      "id": "QC-011",
+      "steps": "1. Login admin. 2. Penugasan & Tracking > cari order Laut connecting > Aksi > Detail. 3. Hitung kapal di Jadwal Kapal, bandingkan dengan jumlah_transit di legacy Laut.",
+      "severity": "Sedang",
+      "severityStatus": "USULAN",
+      "severityReason": "DIBATALKAN 2026-11-25: bukan temuan. Jumlah kapal mengikuti isian jadwal (user), bukan jumlah_transit + 1. Angka 2 kapal berasal dari alat uji yang ikut menghitung 'Nama Kapal' di timeline History Tracking. Jadwal Kapal V2 untuk 8 order connecting sama dengan detail order legacy (nama kapal, ETD, ETA). Bukti: reports/phbid/run-2026-11-25T07-46-06-641Z, data/extracts/discovery-rh13-jadwal.json."
+    },
+    "admin-list-not-filtered-by-act-as": {
+      "id": "QC-012",
+      "steps": "(Tidak dijalankan: butuh membuat data) Admin pilih shipper di 'Bertindak untuk', buat data baru, lalu lihat daftar admin.",
+      "account": "admin platform, shipper (tidak dijalankan)",
+      "actual": "Tidak diuji (read-only). Dokumen menyebut ini 'perilaku saat ini'.",
+      "evidenceNote": "Panduan §3.1 no. 3",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "Klarifikasi perilaku, bukan kerusakan."
+    },
+    "rh02-selector-is-act-as": {
+      "id": "QC-013",
+      "steps": "1. Login admin. 2. Lihat kotak di header. 3. Baca daftar pilihan (tidak dipilih).",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "Klarifikasi istilah di dokumen."
+    },
+    "rh06-definition-other-shipper-data": {
+      "id": "QC-014",
+      "steps": "1. Login transporter. 2. Lihat menu portal. 3. Baca daftar order dan penugasan, periksa milik transporter mana.",
+      "expected": "Melihat portal transporter, tidak melihat data shipper lain",
+      "actual": "Semua order dan penugasan yang tampil milik satu transporter; definisi 'data shipper lain' belum disepakati.",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "Klarifikasi definisi kriteria lulus."
+    },
+    "rh07-pengirim-name-empty-darat": {
+      "id": "QC-015",
+      "steps": "1. Login admin. 2. Order > Filter > cari ORDD00000001 > Terapkan. 3. Buka detail order, lihat bagian Data Pengirim.",
+      "expected": "Order tampil dengan pengirim, penerima, barang, armada",
+      "actual": "Nama Pengirim tampil '-'; PIC pengirim terisi.",
+      "severity": "Sedang",
+      "severityStatus": "USULAN",
+      "severityReason": "Data pengirim pada order lama Darat tampil tidak lengkap; perlu dicek apakah legacy memang tidak menyimpannya."
+    },
+    "rh23-users-path-missing": {
+      "id": "QC-016",
+      "steps": "1. Login shipper. 2. Buka /users langsung. 3. Ulangi dengan admin sebagai pembanding.",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "Alamat di dokumen tidak ada di V2; perlu alamat yang benar untuk menguji hak akses."
+    },
+    "rh27-notification-scope": {
+      "id": "QC-017",
+      "steps": "1. Login admin. 2. Buka lonceng dan halaman Notifikasi. 3. Bandingkan dengan akun transporter.",
+      "severity": "Sedang",
+      "severityStatus": "USULAN",
+      "severityReason": "Akun admin melihat 0 notifikasi, sedangkan dokumen menyebut 5.332 aktif dan ada arsip; belum jelas apakah cakupan per akun atau notifikasi tidak termigrasi."
+    },
+    "pph-legacy-formula-total": {
+      "id": "QC-018",
+      "steps": "(Belum dijalankan) Buka invoice dengan PPh (78 invoice rumus lama), bandingkan total dengan dokumen legacy.",
+      "account": "admin platform (belum dijalankan)",
+      "actual": "Belum diuji: daftar 78 invoice dan dokumen legacy belum tersedia.",
+      "evidenceNote": "Panduan §3.4 no. 22",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "Klarifikasi kriteria lulus/gagal."
+    },
+    "rh07-legacy-field-mismatch": {
+      "id": "QC-019",
+      "steps": "1. Login admin. 2. Order > Filter > cari order sampel > buka detail. 3. Bandingkan Penerima/PIC Penerima dan Jenis Armada/Kontainer dengan data order legacy.",
+      "severity": "Sedang",
+      "severityStatus": "USULAN",
+      "severityReason": "Hanya muncul bila ada kolom berbeda; pada run 2026-11-19 tidak ada beda."
+    },
+    "rh11-custom-marker-assumption": {
+      "id": "QC-020",
+      "steps": "1. Ambil order Darat yang nomor lelang legacy-nya berpola SNO/SMD/SMP. 2. Login admin, cari order tsb di Order dan buka detail. 3. Periksa ada/tidaknya No. Lelang.",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "Klarifikasi penanda dan tampilan, bukan kerusakan."
+    },
+    "rh16-pdf-now-generated": {
+      "id": "QC-021",
+      "steps": "1. Login transporter. 2. Keuangan > Monitoring Invoice. 3. Aksi pada invoice hasil migrasi > Lihat Invoice, lalu Download Invoice.",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "Tidak ada error; aplikasi menghasilkan PDF. Perlu konfirmasi apakah isi PDF sesuai invoice legacy."
+    },
+    "rh07-goods-missing": {
+      "id": "QC-022",
+      "steps": "1. Login admin. 2. Order > Filter > cari ORDL00001119 > Terapkan. 3. Buka detail order, lihat bagian Data Barang. 4. Bandingkan dengan order legacy Laut yang sama (Deskripsi Barang: \"Sembako\"). Pembanding: ORDL00001489 menampilkan tabel barang.",
+      "severity": "Sedang",
+      "severityStatus": "USULAN",
+      "severityReason": "Semua order Laut yang di legacy berstatus PACKING_LIST (V2: ISI_DATA_MUATAN; 145 order, 20/20 sampel) tidak menampilkan barang sama sekali, padahal legacy mencatat deskripsi barangnya. Data order tidak lengkap, tetapi tidak menghalangi alur lain. Turun ke Rendah/bukan bug bila memang by design (muatan belum diisi)."
+    },
+    "invoice-page-no-menu-admin-shipper": {
+      "id": "QC-023",
+      "steps": "1. Login admin (lalu shipper). 2. Periksa menu samping: tidak ada tautan invoice. 3. Ketik alamat /monitoring-invoice: halaman terbuka dan menampilkan invoice.",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "Halaman dan data berfungsi; yang kurang hanya akses lewat menu. Naik ke Sedang bila shipper memang harus bisa melihat invoice dari menu (uji no. 21)."
+    },
+    "rh05-org-spans-legacy-owners": {
+      "id": "QC-024",
+      "steps": "1. Login shipper. 2. Baca daftar Order, Lelang, Penugasan, Invoice (semua halaman). 3. Cocokkan tiap order/lelang ke pemilik (bidowner) di data legacy lewat ID legacy.",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "Klarifikasi pemetaan pemilik legacy ke organisasi V2; data tiap pemilik terlihat lengkap dan konsisten. Naik ke Tinggi bila ada pemilik yang bukan bagian organisasi shipper (kebocoran data).",
+      "resolution": "2026-11-25 user: akun legacy Laut dan Darat dengan email sama digabung jadi satu akun V2. Kedua pemilik (Laut BidOwnerID 65, Darat) terdaftar dengan pengirim.ph2021@gmail.com = email login shipper V2. Bukan kebocoran data; RH-05 PASSED."
+    },
+    "rh14-access-code-definition": {
+      "id": "QC-025",
+      "steps": "1. Ambil order Darat yang di legacy punya modalshare_id. 2. Login admin, buka detail order dan detail penugasannya. 3. Cari label/kolom kode akses di halaman dan API.",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "Klarifikasi definisi data uji, bukan kerusakan. DITUTUP 2026-11-26.",
+      "resolution": "2026-11-26: dicek di legacy (admin + transporter, Darat dan Laut): kolom \"Kode Akses\" hanya ada di Master Sopir legacy Darat (/home/mastersopir), jadi kode akses lama = kode per sopir, bukan per order (modalshare_id salah sasaran). V2 menyimpannya juga per sopir (Master Sopir transporter, field kodeAkses, tampil/salin saja). 60/60 sopir migrasi kosong, sesuai §4. RH-14 PASSED. Bukti: data/extracts/discovery-kode-akses-legacy.json, discovery-kode-akses.json, reports/phbid/run-2026-11-26T01-21-56-925Z."
+    },
+    "migration-v2-penugasan-count": {
+      "id": "QC-026",
+      "steps": "1. Login admin. 2. Baca semua halaman GET /api/penugasan-tracking (daftar Penugasan & Tracking). 3. Hitung penugasanId unik, pisahkan Darat (ORDD) dan Laut (ORDL), bandingkan dengan dokumen §2.",
+      "account": "admin platform – Platform",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "Selisih 2 penugasan Darat (1.040 vs 1.042); bisa karena penugasan tanpa baris tracking tidak tampil di daftar. Naik ke Sedang bila terbukti penugasan hilang."
+    },
+    "data-version-diff-order": {
+      "id": "QC-027",
+      "steps": "1. Ekstrak data V2 versi panduan (server lokal 2026-11-19) dan staging lewat GET admin (npm run extract:v2). 2. npm run compare:snapshots. 3. Lihat data/extracts/perbedaan-versi-data.xlsx sheet Order.",
+      "account": "admin platform – Platform",
+      "evidenceNote": "data/extracts/perbedaan-versi-data.xlsx, data/extracts/snapshot-diff.json",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "4 order baru setelah export dan 1 order berubah status/harga; wajar bila staging dimigrasi ulang dari snapshot lebih baru, perlu konfirmasi."
+    },
+    "data-version-diff-lelang": {
+      "id": "QC-028",
+      "steps": "1. Ekstrak data V2 versi panduan (server lokal 2026-11-19) dan staging lewat GET admin (npm run extract:v2). 2. npm run compare:snapshots. 3. Lihat data/extracts/perbedaan-versi-data.xlsx sheet Lelang.",
+      "account": "admin platform – Platform",
+      "evidenceNote": "data/extracts/perbedaan-versi-data.xlsx, data/extracts/snapshot-diff.json",
+      "severity": "Sedang",
+      "severityStatus": "USULAN",
+      "severityReason": "4 draf lelang versi panduan tidak ada di staging dan beberapa lelang berubah status/tanggal (mis. SELESAI → AKTIF, rencana kirim 2040); perlu dipastikan bukan kesalahan migrasi."
+    },
+    "data-version-diff-invoice": {
+      "id": "QC-029",
+      "steps": "1. Ekstrak data V2 versi panduan (server lokal 2026-11-19) dan staging lewat GET admin (npm run extract:v2). 2. npm run compare:snapshots. 3. Lihat data/extracts/perbedaan-versi-data.xlsx sheet Invoice.",
+      "account": "admin platform – Platform",
+      "evidenceNote": "data/extracts/perbedaan-versi-data.xlsx, data/extracts/snapshot-diff.json",
+      "severity": "Sedang",
+      "severityStatus": "USULAN",
+      "severityReason": "Invoice berganti nomor/order antara dua versi (mis. '234' → 'M2321', ORDL00000604 → ORDL00000608); perlu konfirmasi sumber data invoice."
+    },
+    "data-version-diff-penugasan": {
+      "id": "QC-030",
+      "steps": "1. Ekstrak data V2 versi panduan (server lokal 2026-11-19) dan staging lewat GET admin (npm run extract:v2). 2. npm run compare:snapshots. 3. Lihat data/extracts/perbedaan-versi-data.xlsx sheet Penugasan (baris tracking).",
+      "account": "admin platform – Platform",
+      "evidenceNote": "data/extracts/perbedaan-versi-data.xlsx, data/extracts/snapshot-diff.json",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "Baris tracking/penugasan bertambah dan berkurang antara versi; tanpa tanggal dibuat, penyebab belum bisa dipastikan."
+    },
+    "migration-count-vs-guide-lelang": {
+      "id": "QC-031",
+      "steps": "1. Login admin. 2. Baca semua halaman daftar Lelang lewat GET (npm run extract:v2). 3. Bandingkan jumlah dengan dokumen §2, lalu lihat MIG-VER-LELANG untuk rincian per data.",
+      "account": "admin platform – Platform",
+      "evidenceNote": "data/extracts/perbedaan-versi-data.xlsx, data/extracts/snapshot-diff.json",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "Jumlah lelang staging berbeda dari dokumen; sebagian karena data baru, sebagian (draf hilang) belum terjelaskan."
+    },
+    "migration-count-vs-guide-invoice": {
+      "id": "QC-032",
+      "steps": "1. Login admin. 2. Baca semua halaman daftar Invoice lewat GET (npm run extract:v2). 3. Bandingkan jumlah dengan dokumen §2, lalu lihat MIG-VER-INVOICE untuk rincian per data.",
+      "account": "admin platform – Platform",
+      "evidenceNote": "data/extracts/perbedaan-versi-data.xlsx, data/extracts/snapshot-diff.json",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "Jumlah invoice staging 327 vs dokumen 326; tidak seluruhnya dijelaskan oleh data baru.",
+      "notes": "2026-11-25: dicek ke legacy (Proses Invoice per order, POST tampilkaninvoice/tampilkanInvoiceDetail disetujui user). Selisih +1 = FDSAFS534524 (ORDD00002656, dibuat setelah export 2 Nov). \"234\" di ORDD00002657 diganti \"M2321\" di legacy 3 Nov (staging sesuai legacy). \"PUAN JUMAWAH (EDIT1)\" pindah 604 -> 608 di staging, tidak ada lagi di legacy: dianggap dihapus di legacy setelah snapshot 20/11 (keputusan user). Terjawab: beda versi data, bukan masalah migrasi. Uji 15 -> PASSED."
+    },
+    "detail-compare-darat": {
+      "id": "QC-033",
+      "steps": "1. Login admin di legacy Darat dan di V2 staging. 2. Untuk 5 order per status legacy: buka Detail Order legacy (Daftar Order > Aksi > Detail Order) dan detail order yang sama di V2 (Order > cari ID order > detail). 3. Bandingkan kolom per kolom (lihat data/extracts/perbandingan-detail-order.xlsx).",
+      "account": "admin platform – Platform (V2); admin legacy Darat",
+      "evidenceNote": "data/extracts/perbandingan-detail-order.xlsx, data/extracts/detail-compare-darat.json",
+      "severity": "Sedang",
+      "severityStatus": "USULAN",
+      "severityReason": "Beberapa kolom detail order legacy tidak tampil atau berbeda di V2 (mis. deskripsi umum barang, kemasan, PIC pengirim, vendor); data order tidak lengkap, tetapi alur lain tidak terhalang. Tingkat per kolom perlu dinilai setelah klarifikasi.",
+      "notes": "2026-11-23: Deskripsi Umum Barang dianggap ikut dimigrasi (keputusan user), QC-022 = masalah tampilan."
+    },
+    "detail-compare-laut": {
+      "id": "QC-034",
+      "steps": "1. Login admin di legacy Laut dan di V2 staging. 2. Untuk 5 order per status legacy: buka Detail Order legacy (Daftar Order > Aksi > Detail Order) dan detail order yang sama di V2 (Order > cari ID order > detail). 3. Bandingkan kolom per kolom (lihat data/extracts/perbandingan-detail-order.xlsx).",
+      "account": "admin platform – Platform (V2); admin legacy Laut",
+      "evidenceNote": "data/extracts/perbandingan-detail-order.xlsx, data/extracts/detail-compare-laut.json",
+      "severity": "Sedang",
+      "severityStatus": "USULAN",
+      "severityReason": "Beberapa kolom detail order legacy tidak tampil atau berbeda di V2 (mis. deskripsi umum barang, kemasan, PIC pengirim, vendor); data order tidak lengkap, tetapi alur lain tidak terhalang. Tingkat per kolom perlu dinilai setelah klarifikasi.",
+      "notes": "2026-11-23: Vendor dibandingkan dengan tabel pemetaan data/extracts/pemetaan-vendor.xlsx (15 nama Laut, konsisten 1:1, 14 = nama vendor Darat). 47 BEDA -> SAMA_PEMETAAN, menunggu konfirmasi BA. Deskripsi Umum Barang dianggap ikut dimigrasi (keputusan user), QC-022 = masalah tampilan."
+    },
+    "api-error-stack-trace-exposed": {
+      "id": "QC-035"
+    },
+    "invoice-form-total-excludes-pph": {
+      "id": "QC-036"
+    },
+    "master-bank-all-inactive": {
+      "id": "QC-037"
+    },
+    "master-jenis-kontainer-all-inactive": {
+      "id": "QC-038"
+    },
+    "act-as-barang-picker-not-filtered": {
+      "id": "QC-039"
+    },
+    "rh03-lokasi-interpretation": {
+      "id": "QC-040"
+    },
+    "rh03-no-create-barang-ui": {
+      "id": "QC-041"
+    },
+    "rh29-save-empty-whatsapp-fails": {
+      "id": "QC-042"
+    },
+    "rh26-no-org-feature-ui": {
+      "id": "QC-043"
+    },
+    "order-ftl-requires-armada-dimension-none-exists": {
+      "id": "QC-044"
+    },
+    "invoiced-order-still-selectable": {
+      "id": "QC-045"
+    },
+    "invoice-create-500-pdf-libnspr4": {
+      "id": "QC-046"
+    },
+    "no-invoice-reminder-notification-type": {
+      "id": "QC-047"
+    },
+    "subuser-in-platform-and-shipper": {
+      "id": "QC-048"
+    },
+    "laut-order-1172-status-legacy-inconsistent": {
+      "id": "QC-049",
+      "steps": "Bandingkan status ORDL00001172 (legacy Laut ID 1172, 20251107-06502) di daftar order legacy, detail order legacy, dan detail order V2.",
+      "account": "admin platform – Platform",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "1 order; legacy sendiri tidak konsisten (daftar: Order Selesai, detail: Dooring). V2 mengikuti detail legacy. Perlu keputusan sumber status yang benar.",
+      "evidenceNote": "reports/phbid/run-2026-11-25T06-56-53-356Z/evidence/DISC-QC049-*; data/extracts/discovery-qc049.json"
+    },
+    "detail-order-legacy-data-not-shown": {
+      "id": "QC-050",
+      "steps": "1. Login admin V2 dan legacy. 2. Buka Detail Order V2 dan Detail Order legacy untuk order yang sama (contoh ORDL00001119, ORDD00000001, ORDL00000033). 3. Bandingkan Data Barang, Deskripsi Umum Barang, Kemasan, Data Pengirim.",
+      "account": "admin platform – Platform (V2); admin legacy Laut/Darat",
+      "severity": "Sedang",
+      "severityStatus": "USULAN",
+      "severityReason": "Data order lama tidak tampil di detail V2 pada hampir semua status Laut dan Darat; data lain tampil, tidak ada error.",
+      "evidenceNote": "data/extracts/perbandingan-detail-order.xlsx; reports/phbid/run-2026-11-25T04-37-34-645Z/evidence/RH-07-*",
+      "notes": "Menggabungkan QC-022 (barang/deskripsi), QC-015 (pengirim Darat), QC-033/QC-034 (detail compare). 2026-11-25: disampaikan ke tim developer (user)."
+    },
+    "sopir-kode-akses-empty-after-migration": {
+      "id": "QC-051",
+      "steps": "1. Login transporter. 2. Master > Sopir (/vendor-portal/master/sopir). 3. Lihat kolom Kode Akses dan GET /api/vendor/sopirs (field kodeAkses, legacySource).",
+      "account": "transporter",
+      "severity": "Rendah",
+      "severityStatus": "USULAN",
+      "severityReason": "Sesuai §4 (kode lama tidak dimigrasi), bukan kegagalan migrasi. Catatan go-live: sopir butuh kode akses V2 sebelum tracking; kode dibuat sistem (tidak ada isian), waktu pembuatannya perlu dikonfirmasi Dev.",
+      "evidenceNote": "reports/phbid/run-2026-11-26T01-21-56-925Z/evidence/RH-14-*; data/extracts/discovery-kode-akses.json"
+    },
+    "tambah-penugasan-no-menunggu-penugasan-orders": {
+      "id": "QC-052",
+      "title": "Tambah Penugasan tidak menampilkan order Menunggu Penugasan, sehingga order baru tidak bisa ditugaskan",
+      "steps": "1. Siapkan order baru yang sudah punya vendor (status Menunggu Penugasan), mis. order uji QA-TEST ke PT. Saksa Timur. 2. Buka Penugasan Tracking > Tambah Penugasan. 3. Cari/pilih order tersebut di daftar order.",
+      "actual": "Order berstatus Menunggu Penugasan tidak muncul di pilihan order Tambah Penugasan; sopir/armada tidak bisa ditugaskan ke order baru.",
+      "severity": "Tinggi",
+      "severityStatus": "USULAN",
+      "severityReason": "Alur order baru berhenti di Menunggu Penugasan; tanpa penugasan tidak ada tracking. Belum pasti bug atau salah halaman/aktor — menunggu jawaban Dev (pertanyaan 22).",
+      "evidenceNote": "Belum dilampirkan (akun, nomor order, screenshot menyusul).",
+      "notes": "2026-11-26: ditemukan user, di luar daftar uji panduan (tidak ada uji Tambah Penugasan). Calon nomor QC-051 sudah terpakai (kode akses sopir), jadi QC-052."
+    }
+  }
+}
